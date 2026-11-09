@@ -1,0 +1,360 @@
+/* DASAR */
+* { 
+    box-sizing: border-box; 
+}
+
+body { 
+  margin: 0; 
+  font: 13px Arial, Helvetica, sans-serif; 
+  color: #505050; 
+  background: #fff; 
+}
+
+button, input { 
+  font: inherit; 
+}
+
+button { 
+  cursor: pointer; 
+}
+
+a { 
+  text-decoration: none; 
+}
+
+.svg-definitions { 
+  width: 0; 
+  height: 0; 
+  overflow: hidden; 
+  position: absolute; 
+}
+
+.small-icon { 
+  width: 15px; 
+  height: 15px; 
+  flex-shrink: 0; 
+  fill: currentColor; 
+}
+
+.app { 
+  width: calc(100% - 40px); 
+  max-width: 1320px; 
+  margin: 12px auto 0; 
+}
+
+/* HEADER ABU-ABU */
+.header { 
+  display: flex; 
+  justify-content: space-between; 
+  align-items: center; 
+  min-height: 28px; 
+  gap: 12px; 
+  padding: 4px 5px; 
+  background: #d0d0d0; 
+  color: #1d1d1d; 
+}
+
+.header h1 { 
+  margin: 0; 
+  font-size: 18px; 
+  line-height: 1.1; 
+}
+
+.header p { 
+  margin: 0; 
+  white-space: nowrap; 
+}
+
+/* TOOLBAR PUTIH */
+.toolbar { 
+  display: flex; 
+  align-items: center; 
+  justify-content: space-between; 
+  min-height: 30px; 
+  padding: 4px 6px; 
+  gap: 12px; 
+}
+
+.toolbar-left, .toolbar-search, .create-row { 
+  display: flex; 
+  align-items: center; 
+  gap: 6px; 
+}
+
+.toolbar-button, .create-button { 
+  display: inline-flex; 
+  align-items: center; 
+  gap: 4px; 
+  min-height: 22px; 
+  padding: 2px 6px; 
+  border: 1px solid #e4e4e4; 
+  border-radius: 3px; 
+  background: #f2f2f2; 
+  color: #646464; 
+  font-size: 11px; 
+  font-weight: bold; 
+  white-space: nowrap; 
+}
+
+.toolbar-button .small-icon, .create-button .small-icon { 
+  color: #9da2a6; 
+}
+
+.toolbar-search input { 
+  width: 138px; 
+  height: 24px; 
+  padding: 3px 7px; 
+  border: 1px solid #dedede; 
+}
+
+.toolbar-search button { 
+  width: 25px; 
+  height: 24px; 
+  display: grid; 
+  place-items: center; 
+  border: 1px solid #e4e4e4; 
+  background: #f5f5f5; 
+  color: #aaa; 
+}
+
+/* GRID UTAMA */
+.page-columns { 
+  display: grid; 
+  grid-template-columns: minmax(245px, 31%) minmax(0, 1fr); 
+  gap: 4px; 
+  min-height: 365px; 
+}
+
+.sidebar { 
+  min-width: 0; 
+  background: #f3f3f3; 
+  border-right: 4px solid #cecece; 
+}
+
+.sidebar h2 { 
+  margin: 0; 
+  padding: 8px 7px; 
+  min-height: 30px; 
+  background: #414141; 
+  color: white; 
+  font-size: 12px; 
+}
+
+.letter-list { 
+  padding: 4px 4px 0 3px; 
+}
+
+.letter-card { 
+  display: grid; 
+  grid-template-columns: 22px minmax(0, 1fr); 
+  gap: 7px; 
+  min-width: 0; 
+  min-height: 87px; 
+  margin-bottom: 4px; 
+  padding: 5px 5px 5px 10px; 
+  background: #fff; 
+  border-left: 3px solid #373648; 
+  border-radius: 3px; 
+  overflow-wrap: anywhere; 
+}
+
+.mail-icon { 
+  color: #c4c8cd; 
+  margin-top: 2px; 
+}
+
+.letter-content { 
+  min-width: 0; 
+}
+
+.letter-heading { 
+  display: grid; 
+  grid-template-columns: minmax(0, 1fr) 42px; 
+  align-items: start; 
+  gap: 4px; 
+}
+
+.letter-heading strong { 
+  font-size: 12px; 
+  line-height: 1.32; 
+}
+
+.letter-heading time { 
+  text-align: right; 
+  color: #aaa; 
+  font-size: 10px; 
+  line-height: 1.35; 
+}
+
+.letter-content p { 
+  margin: 3px 0 0; 
+  font-size: 11px; 
+  line-height: 1.35; 
+  color: #666; 
+}
+
+/* DASHBOARD DAN TOMBOL SURAT */
+.main-content { 
+  min-width: 0; 
+}
+
+.dashboard-tabs { 
+  height: 30px; 
+  background: #d0d0d0; 
+  border-bottom: 5px solid #e36b31; 
+}
+
+.dashboard-tabs h2 { 
+  display: inline-flex; 
+  align-items: center; 
+  height: 25px; 
+  margin: 0; 
+  padding: 0 11px; 
+  color: #fff; 
+  background: #e36b31; 
+  font-size: 12px; 
+}
+
+.create-row { 
+  flex-wrap: wrap; 
+  gap: 5px; 
+  padding: 5px 8px 8px; 
+}
+
+.create-button { 
+  padding: 2px 5px; 
+  font-size: 10px; 
+}
+
+/* TIGA KARTU SAMA LEBAR */
+.cards { 
+  display: grid; 
+  grid-template-columns: repeat(3, minmax(0, 1fr)); 
+  gap: 23px; 
+  margin: 8px 15px 0; 
+}
+
+.stat-card { 
+  min-width: 0; 
+  border: 1px solid var(--warna); 
+}
+
+.stat-card.green { 
+  --warna: #20c647; 
+  --terang: #edf8ef; 
+}
+
+.stat-card.blue  { 
+  --warna: #22b6de; 
+  --terang: #e9f6fa; 
+}
+
+.stat-card.red   { 
+  --warna: #f34e51; 
+  --terang: #fbeded; 
+}
+
+.card-main { 
+  display: flex; 
+  justify-content: space-between; 
+  align-items: center; 
+  min-height: 92px; 
+  gap: 8px; 
+  padding: 10px 11px; 
+  background: var(--warna); 
+  color: #fff; 
+}
+
+.big-icon { 
+  width: 56px; 
+  height: 56px; 
+  flex: 0 1 56px; 
+  fill: none; 
+}
+
+.card-info { 
+  min-width: 0; 
+  display: flex; 
+  flex-direction: column; 
+  align-items: flex-end; 
+  text-align: right; 
+}
+
+.card-info strong { 
+  font-size: 30px; 
+  font-weight: normal; 
+  line-height: 1.1; 
+}
+
+.card-info span { 
+  margin-top: 4px; 
+  font-size: 11px; 
+  line-height: 1.15; 
+}
+
+.card-bottom { 
+  display: flex; 
+  justify-content: space-between; 
+  align-items: center; 
+  gap: 5px; 
+  min-height: 30px; 
+  padding: 5px 11px; 
+  color: var(--warna); 
+  background: var(--terang); 
+  font-size: 11px; 
+}
+
+.card-bottom .small-icon { 
+  width: 12px; 
+  height: 12px; 
+}
+
+/* TODO UNGU */
+.todo-section { 
+  margin: 23px 15px 0; 
+}
+
+.todo-panel { 
+  padding: 7px 12px 9px; 
+  background: #7167b7; 
+}
+
+.todo-panel h2 { 
+  margin: 0 0 4px; 
+  color: #fff; 
+  font-size: 12px; 
+  font-weight: normal; 
+}
+
+.todo-search { 
+  display: flex; 
+  min-height: 25px; 
+  background: #f8f8f8; 
+}
+
+.todo-search input { 
+  flex: 1; 
+  min-width: 0; 
+  padding: 5px 8px; 
+  background: #fafafa; 
+  border: 1px solid #ccc; 
+  font-size: 11px; 
+}
+
+.todo-search button { 
+  width: 30px; 
+  border: 1px solid #ccc; 
+  border-left: 0; 
+  background: #f7f7f7; 
+  color: #4b525e; 
+}
+
+.empty-todo { 
+  margin: 12px 0; 
+  text-align: center; 
+  font-size: 12px; 
+  font-style: italic; 
+  color: #222; 
+}
+
+

@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>COTS 1 ProWeb</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="app">
+        <!-- HEADER -->
+        <header class="header">
+            <h1>COTS 1 ProWeb</h1>
+            <p>Hi, [103092400065 - M. Zainul Karohman]</p>
+        </header>
+
+        <!-- TOOLBAR -->
+        <nav class="toolbar" aria-label="Menu utama">
+            <div class="toolbar-left">
+                <a href="#incoming" class="toolbar-button">
+                    <img src="ICONS/kotak-masuk-abu.svg" alt="" class="small-icon">
+                    Incoming Letter
+                </a>
+
+                <button type="button" class="toolbar-button">
+                    <img src="ICONS/folder-abu.svg" alt="" class="small-icon">
+                    My Folder
+                </button>
+            </div>
+
+            <div class="toolbar-search">
+                <input type="search" placeholder="Search ..." aria-label="Cari surat">
+                <button type="button" aria-label="Cari">
+                    <img src="ICONS/cari-abu.svg" alt="" class="small-icon">
+                </button>
+            </div>
+        </nav>
+
+        <div class="page-columns">
+            <!-- SIDEBAR KIRI -->
+            <aside class="sidebar" id="incoming">
+                <h2>Incoming Letter</h2>
+
+                <div class="letter-list">
+                    <article class="letter-card">
+                        <img src="ICONS/surat-abu-muda.svg" alt="" class="small-icon mail-icon">
+
+                        <div class="letter-content">
+                            <div class="letter-heading">
+                                <strong>CEO SpaceX</strong>
+                                <time datetime="2026-10-14T14:11">26 Nov<br>19:00</time>
+                            </div>
+                            <p>Undangan Interview</p>
+                        </div>
+                    </article>
+
+                    <article class="letter-card">
+                        <img src="ICONS/surat-abu-muda.svg" alt="" class="small-icon mail-icon">
+
+                        <div class="letter-content">
+                            <div class="letter-heading">
+                                <strong>Manager NASA</strong>
+                                <time datetime="2026-10-14T11:26">30 Nov<br>14:35</time>
+                            </div>
+                            <p>Undangan Rapat Koordinasi</p>
+                        </div>
+                    </article>
+
+                    <article class="letter-card">
+                        <img src="ICONS/surat-abu-muda.svg" alt="" class="small-icon mail-icon">
+
+                        <div class="letter-content">
+                            <div class="letter-heading">
+                                <strong>Direktur Telkom University</strong>
+                                <time datetime="2026-10-14T11:26">10 Dec<br>09:35</time>
+                            </div>
+                            <p>Undangan Meeting Penting</p>
+                        </div>
+                    </article>
+                </div>
+            </aside>
+
+            <!-- KONTEN UTAMA KANAN -->
+            <main class="main-content">
+                <div class="dashboard-tabs">
+                    <h2>Dashboard</h2>
+                </div>
+
+                <!-- TOMBOL CREATE LETTER -->
+                <div class="create-row">
+                    <button type="button" class="create-button">
+                        <img src="ICONS/dokumen-abu.svg" alt="" class="small-icon">
+                        Create Internal Letter
+                    </button>
+
+                    <button type="button" class="create-button">
+                        <img src="ICONS/dokumen-abu.svg" alt="" class="small-icon">
+                        Create External Letter
+                    </button>
+
+                    <button type="button" class="create-button">
+                        <img src="ICONS/dokumen-abu.svg" alt="" class="small-icon">
+                        Create Invitational Letter
+                    </button>
+                </div>
+
+                <!-- KARTU STATISTIK -->
+                <section class="cards" aria-label="Ringkasan surat">
+                    <article class="stat-card green">
+                        <div class="card-main">
+                            <img src="ICONS/kotak-masuk-putih.svg" alt="" class="big-icon">
+                            <div class="card-info">
+                                <strong>0</strong>
+                                <span>Need Follow Up</span>
+                            </div>
+                        </div>
+                        <a href="#incoming" class="card-bottom">
+                            View Details
+                            <img src="ICONS/panah-hijau.svg" alt="" class="small-icon">
+                        </a>
+                    </article>
+
+                    <article class="stat-card blue">
+                        <div class="card-main">
+                            <img src="ICONS/dokumen-putih.svg" alt="" class="big-icon">
+                            <div class="card-info">
+                                <strong>0</strong>
+                                <span>Incoming Letter</span>
+                            </div>
+                        </div>
+                        <a href="#incoming" class="card-bottom">
+                            View Details
+                            <img src="ICONS/panah-biru.svg" alt="" class="small-icon">
+                        </a>
+                    </article>
+
+                    <article class="stat-card red">
+                        <div class="card-main">
+                            <img src="ICONS/percakapan-putih.svg" alt="" class="big-icon">
+                            <div class="card-info">
+                                <strong>0</strong>
+                                <span>Disposition</span>
+                            </div>
+                        </div>
+                        <a href="#todo" class="card-bottom">
+                            View Details
+                            <img src="ICONS/panah-merah.svg" alt="" class="small-icon">
+                        </a>
+                    </article>
+                </section>
+
+                <!-- PANEL TODO -->
+                <section class="todo-section" id="todo">
+                    <div class="todo-panel">
+                        <h2>Todo</h2>
+                        <div class="todo-search">
+                            <input type="search" placeholder="Search todo..." aria-label="Cari todo">
+                            <button type="button" aria-label="Cari todo">
+                                <img src="ICONS/cari-abu-gelap.svg" alt="" class="small-icon">
+                            </button>
+                        </div>
+                    </div>
+                    <p class="empty-todo">You don't have ToDo</p>
+                </section>
+            </main>
+        </div>
+    </div>
+
+</body>
+</html>
