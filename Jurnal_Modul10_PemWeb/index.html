@@ -1,0 +1,161 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Form Sapa AJAX dan PHP</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f0f2f2;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+        }
+
+        .container {
+            background-color: white;
+            padding: 30px;
+            border-radius: 10px;
+            width: 390px;
+            max-width: 85%;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+        }
+
+        h2 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 25px;
+            line-height: 1.4;
+        }
+
+        label {
+            display: block;
+            font-size: 13px;
+            margin-bottom: 8px;
+        }
+
+        input {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            box-sizing: border-box;
+        }
+
+        .button-area {
+            text-align: center;
+            margin-top: 15px;
+        }
+
+        button {
+            background-color: #007bff;
+            color: white;
+            border: none;
+            padding: 10px 22px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        button:hover {
+            background-color: #0056b3;
+        }
+
+        h3 {
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        #response {
+            margin-top: 20px;
+            padding: 13px;
+            border-radius: 6px;
+            font-size: 14px;
+            background-color: #f8f9fa;
+            border: 1px solid #ddd;
+        }
+
+        .success {
+            background-color: #e3fbe8 !important;
+            border-color: #80d18a !important;
+            color: green;
+        }
+
+        .error {
+            background-color: #ffe6e6 !important;
+            border-color: #ff6666 !important;
+            color: #cc0000;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h2>Form Sapa Menggunakan AJAX dan PHP</h2>
+
+        <form id="namaForm" novalidate>
+            <label for="nama">Masukkan Nama Anda:</label>
+
+            <input
+                type="text"
+                id="nama"
+                name="nama"
+                placeholder="Contoh: Alex"
+            >
+
+            <div class="button-area">
+                <button type="submit">Kirim</button>
+            </div>
+        </form>
+
+        <h3>Respon Server:</h3>
+
+        <div id="response">Menunggu input...</div>
+    </div>
+
+    <script>
+        const form = document.getElementById("namaForm");
+        const responseBox = document.getElementById("response");
+
+        form.addEventListener("submit", async function(event) {
+            event.preventDefault();
+
+            const nama = document.getElementById("nama").value;
+
+            responseBox.className = "";
+            responseBox.textContent = "Mengirim data...";
+
+            try {
+                const hasil = await fetch("server.php", {
+                    method: "POST",
+                    headers: {
+                        "Content-Type":
+                        "application/x-www-form-urlencoded"
+                    },
+                    body: new URLSearchParams({ nama: nama })
+                });
+
+                const pesan = await hasil.text();
+
+                responseBox.textContent = pesan;
+
+                if (hasil.ok) {
+                    responseBox.className = "success";
+                } else {
+                    responseBox.className = "error";
+                }
+
+            } catch (error) {
+                responseBox.textContent =
+                    "Gagal menghubungi server!";
+                responseBox.className = "error";
+            }
+        });
+    </script>
+</body>
+</html>
